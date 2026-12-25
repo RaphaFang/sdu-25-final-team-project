@@ -1,42 +1,27 @@
-This short guide explains how to make your code available on GitHub and how to create a pull request.
+# Life expectancy analysis
 
-First, go to the GitHub repository of the project you are working on.  Click on “Create branch”. GitHub will ask from which source branch the new branch should be created. 
-In most cases, you should select the main branch. If you are unsure about this step, feel free to ask.
+A course project by a team of five at the University of Southern Denmark. It looks at life expectancy in 184 countries since 1800. Each member studied one question, and a Dash app brings the parts together.
 
-After the branch has been created, you need to connect your local workspace with the GitHub repository.
- On GitHub, copy the HTTPS URL of the repository.
-Open your terminal and type:
+I (Si-Yu Fang) cleaned the data, found the unusual years, and joined the parts into one app. A year is unusual when a country moves far away from the average of all countries in that year, by more than three standard deviations.
 
-    git clone <repository-url>
+## Run it
 
-This command downloads all files and folders from the repository to your local machine.
+```bash
+pip install "pandas<3" matplotlib plotly dash dash-bootstrap-components
+python -c "from cleaning.utils import generate_cleaned_data as g; g('cleaning/life expected.csv', 'cleaned_data.csv')"
+python main.py
+```
 
-Next, navigate into the project folder and update the list of available branches by typing:
+Then open http://localhost:8050.
 
-    git fetch
+## Files
 
-To switch to your branch, type:
+| Path | Content |
+| --- | --- |
+| `cleaning/` | The data, and the step that removes ten small countries with half of their years missing |
+| `modules/si_yu.py`, `modules/si_yu.ipynb` | Unusual years |
+| `modules/` | One file for each member, and the app in `main.py` |
 
-    git checkout <branch-name>
+## Data
 
-You are now working on your own branch, so you do not have to worry about breaking the main branch.
-
-After you have finished your changes, you need to add them to Git:
-
-    git add <file-name>
-
-or, if you want to add all changed files:
-
-    git add .
-
-Then create a commit with a short description of your changes:
-
-    git commit -m "Describe your changes"
-
-When the commit is ready, push your changes to GitHub:
-
-    git push
-
-Finally, go back to GitHub and click on “Create Pull Request”.
-Select at least one other person to review your changes.
-After that, click “Create Pull Request” to finalize it.
+Free material from [Gapminder](https://www.gapminder.org/data/documentation/gd004/), CC BY 4.0, version of March 2024. The table runs to 2100, so its last part is a projection. A sudden change can be a real event or a gap in old records, and the score cannot tell them apart.
